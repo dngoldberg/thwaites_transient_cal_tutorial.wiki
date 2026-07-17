@@ -144,4 +144,4 @@ Line-search: iteration 010
 ```
 I am not given much detail, but I see the cost function (`global fc`) is decreasing. If i wanted to, i could increase `itermax` in `opt_script.sh` and start the optimisation again from this point. 
 
-In the `run_snap` folder, a number of `runoptiterXXX` directories contain the output of each run of MITgcm (these can take up a lot of storage if you are not careful), and the `STDOUT.0000` of each run is saved as `outputopiterXXX` so you can track the values of cost terms. The documentation of [optim_m1qn3](https://github.com/mjlosch/optim_m1qn3) might provide other helpful details about what is going on in the optimisation.
+In the `run_snap` folder, a number of `runoptiterXXX` directories contain the output of each run of MITgcm (these can take up a lot of storage if you are not careful), and the `STDOUT.0000` of each run is saved as `outputopiterXXX` so you can track the values of cost terms. All control fields, and adjoint control fields, are stored in `gradcontrol`. The documentation of [optim_m1qn3](https://github.com/mjlosch/optim_m1qn3) might provide other helpful details about what is going on in the optimisation.
