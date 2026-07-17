@@ -55,6 +55,8 @@ data.ctrl  data.optim  optim.x
 
 Now, change back to the run directory and call `./clear_optim.sh`. This removes a number of model outputs, and importantly sets the `optimcycle` parameter of `data.optim` to -1, which is expected by the `opt_script.sh` script. This should also be done at the beginning of each optimisation, unless you are sure the previous one finished cleanly.
 
+**NOTE**: the steps above are automated in the script `prepare_snap.sh` -- but it is useful to go through these steps manually to start.
+
 # Running the optimisation
 
 Now you are ready. Select how many iterations you would like to do by setting `itermax`. (I would suggest a small number to start, 5 or 10.) ALso make sure the variable `procsonnode` -- the number of cpus -- is set correctly. Then call it via `bash opt_script.sh`. 
