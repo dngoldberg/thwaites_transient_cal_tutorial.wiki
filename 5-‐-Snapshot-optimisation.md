@@ -147,3 +147,17 @@ Line-search: iteration 010
 I am not given much detail, but I see the cost function (`global fc`) is decreasing. If i wanted to, i could increase `itermax` in `opt_script.sh` and start the optimisation again from this point. 
 
 In the `run_snap` folder, a number of `runoptiterXXX` directories contain the output of each run of MITgcm (these can take up a lot of storage if you are not careful), and the `STDOUT.0000` of each run is saved as `outputopiterXXX` so you can track the values of cost terms. All control fields, and adjoint control fields, are stored in `gradcontrol`. The documentation of [optim_m1qn3](https://github.com/mjlosch/optim_m1qn3) might provide other helpful details about what is going on in the optimisation.
+
+### Results of inversion
+
+When I run the optimisation for 50 iterations, I see the following changes to the $\beta$ and $\overline{B}$ fields (or rather, the $\sqrt{\overline{B}}$ field):
+
+<img width="700" height="300" alt="bglen_beta" src="https://github.com/user-attachments/assets/13ea627d-c601-4527-8a93-9e246bed610d" />
+
+Note that this is the **change** in the fields, not their final values. The changes to $\overline{B}$ on grounded ice are minimal, most changes are in the ice shelf where $\beta$ does not play a role. This could be because of the "prior" cost term which penalises change over grounded ice in this field, though the parameter which controls this, `streamice_wgt_prior_bglen`, is quite small (0.0001).
+
+The observed, initial and final velocities are shown here:
+
+<img width="1100" height="300" alt="vels" src="https://github.com/user-attachments/assets/c59e3ae8-7396-40a3-9302-2245cff47ac2" />
+
+On the left is the observed speed from MEaSUREs. The centre is the speed at the initial iteration of the optimisation/inversion. The right is the speed at the final iteration, when the cost is no longer increasing appreciably. On grounded ice, the match is reasonable, but on Thwaites ice shelf it is poor. It is not completely clear why; when an inversion is run for the Amundsen as a whole with BedMachine and MEaSUREs, the fit on the ice shelves is much better. It is possible that the temporal mismatch in geometry and observed velocities causes this to happen.
